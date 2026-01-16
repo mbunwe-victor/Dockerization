@@ -1,0 +1,30 @@
+# Environment files
+.env
+.env.local
+
+# Docker volumes data
+postgres_data/
+notification_logs/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Node modules (for local development)
+node_modules/
+
+# Build artifacts
+target/
+build/
+dist/
