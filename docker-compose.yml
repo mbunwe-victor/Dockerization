@@ -18,11 +18,18 @@ services:
       start_period: 10s
     networks:
       - smartcampus-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
 
   student-service:
     build:
       context: ./student-service
-      dockerfile: Dockerfile
     container_name: smartcampus-student-service
     environment:
       DB_HOST: ${DB_HOST}
@@ -44,11 +51,18 @@ services:
     networks:
       - smartcampus-network
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 768M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
 
   course-service:
     build:
       context: ./course-service
-      dockerfile: Dockerfile
     container_name: smartcampus-course-service
     environment:
       DB_HOST: ${DB_HOST}
@@ -79,7 +93,6 @@ services:
   notification-service:
     build:
       context: ./notification-service
-      dockerfile: Dockerfile
     container_name: smartcampus-notification-service
     environment:
       NOTIFICATION_LOG_PATH: ${NOTIFICATION_LOG_PATH}
@@ -131,7 +144,6 @@ services:
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
       args:
         - REACT_APP_API_GATEWAY_URL=${REACT_APP_API_GATEWAY_URL}
     container_name: smartcampus-frontend
@@ -140,9 +152,23 @@ services:
     depends_on:
       api-gateway:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
     networks:
       - smartcampus-network
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+        reservations:
+          cpus: '0.25'
+          memory: 64M
 
 volumes:
   postgres_data:
