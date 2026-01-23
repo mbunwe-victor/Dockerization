@@ -9,7 +9,6 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequestMapping("/api")
 public class GatewayController {
 
     @Autowired
@@ -18,57 +17,67 @@ public class GatewayController {
     @Autowired
     private WebClient.Builder webClientBuilder;
 
-    @GetMapping("/students")
+    @GetMapping("/")
+    public ResponseEntity<String> root() {
+        return ResponseEntity.ok("Smart Campus API Gateway is running.\n\n" +
+                "Available endpoints:\n" +
+                "- GET /api/students\n" +
+                "- GET /api/courses\n" +
+                "- GET /actuator/health\n\n" +
+                "To access the frontend UI, go to: http://localhost:3000");
+    }
+
+    @GetMapping("/api/students")
     public Mono<ResponseEntity<Object>> getStudents() {
         return proxyRequest(gatewayConfig.getStudentServiceUrl() + "/api/students", HttpMethod.GET, null);
     }
 
-    @GetMapping("/students/{id}")
+    @GetMapping("/api/students/{id}")
     public Mono<ResponseEntity<Object>> getStudent(@PathVariable String id) {
         return proxyRequest(gatewayConfig.getStudentServiceUrl() + "/api/students/" + id, HttpMethod.GET, null);
     }
 
-    @PostMapping("/students")
+    @PostMapping("/api/students")
     public Mono<ResponseEntity<Object>> createStudent(@RequestBody Object body) {
         return proxyRequest(gatewayConfig.getStudentServiceUrl() + "/api/students", HttpMethod.POST, body);
     }
 
-    @PutMapping("/students/{id}")
+    @PutMapping("/api/students/{id}")
     public Mono<ResponseEntity<Object>> updateStudent(@PathVariable String id, @RequestBody Object body) {
         return proxyRequest(gatewayConfig.getStudentServiceUrl() + "/api/students/" + id, HttpMethod.PUT, body);
     }
 
-    @DeleteMapping("/students/{id}")
+    @DeleteMapping("/api/students/{id}")
     public Mono<ResponseEntity<Object>> deleteStudent(@PathVariable String id) {
         return proxyRequest(gatewayConfig.getStudentServiceUrl() + "/api/students/" + id, HttpMethod.DELETE, null);
     }
 
-    @GetMapping("/courses")
+    @GetMapping("/api/courses")
     public Mono<ResponseEntity<Object>> getCourses() {
         return proxyRequest(gatewayConfig.getCourseServiceUrl() + "/api/courses", HttpMethod.GET, null);
     }
 
-    @GetMapping("/courses/{id}")
+    @GetMapping("/api/courses/{id}")
     public Mono<ResponseEntity<Object>> getCourse(@PathVariable String id) {
         return proxyRequest(gatewayConfig.getCourseServiceUrl() + "/api/courses/" + id, HttpMethod.GET, null);
     }
 
-    @PostMapping("/courses")
+    @PostMapping("/api/courses")
     public Mono<ResponseEntity<Object>> createCourse(@RequestBody Object body) {
         return proxyRequest(gatewayConfig.getCourseServiceUrl() + "/api/courses", HttpMethod.POST, body);
     }
 
-    @PutMapping("/courses/{id}")
+    @PutMapping("/api/courses/{id}")
     public Mono<ResponseEntity<Object>> updateCourse(@PathVariable String id, @RequestBody Object body) {
         return proxyRequest(gatewayConfig.getCourseServiceUrl() + "/api/courses/" + id, HttpMethod.PUT, body);
     }
 
-    @DeleteMapping("/courses/{id}")
+    @DeleteMapping("/api/courses/{id}")
     public Mono<ResponseEntity<Object>> deleteCourse(@PathVariable String id) {
         return proxyRequest(gatewayConfig.getCourseServiceUrl() + "/api/courses/" + id, HttpMethod.DELETE, null);
     }
 
-    @PostMapping("/courses/{courseId}/enroll/{studentId}")
+    @PostMapping("/api/courses/{courseId}/enroll/{studentId}")
     public Mono<ResponseEntity<Object>> enrollStudent(@PathVariable String courseId, @PathVariable String studentId) {
         return proxyRequest(
             gatewayConfig.getCourseServiceUrl() + "/api/courses/" + courseId + "/enroll/" + studentId,

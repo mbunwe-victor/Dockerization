@@ -8,10 +8,6 @@ RUN npm ci
 
 COPY . .
 
-# Accept build argument for API Gateway URL
-ARG REACT_APP_API_GATEWAY_URL=http://localhost:8080
-ENV REACT_APP_API_GATEWAY_URL=$REACT_APP_API_GATEWAY_URL
-
 RUN npm run build
 
 FROM nginx:alpine
